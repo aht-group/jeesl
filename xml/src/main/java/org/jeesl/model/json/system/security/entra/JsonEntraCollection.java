@@ -1,10 +1,7 @@
-package org.jeesl.model.json.system.security.azure;
+package org.jeesl.model.json.system.security.entra;
 
 import java.io.Serializable;
 import java.util.List;
-
-import org.jeesl.model.json.system.security.entra.JsonEntraMailbox;
-import org.jeesl.model.json.system.security.entra.JsonEntraSp;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 
 @JsonRootName(value="azure")
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class JsonAzure implements Serializable
+public class JsonEntraCollection implements Serializable
 {
 	public static final long serialVersionUID=1;
 
-	public JsonAzure() {}
+	public JsonEntraCollection() {}
 	
 	@JsonProperty("users")
 	private List<JsonAzureUser> users;
@@ -34,7 +31,7 @@ public class JsonAzure implements Serializable
 	public void setSharepoint(JsonEntraSp sharepoint) {this.sharepoint = sharepoint;}
 	
 	@JsonProperty("mailboxes")
-	private JsonEntraMailbox mailboxes;
-	public JsonEntraMailbox getMailboxes() {return mailboxes;}
-	public void setMailboxes(JsonEntraMailbox mailboxes) {this.mailboxes = mailboxes;}
+	private List<JsonEntraMailbox> mailboxes;
+	public  List<JsonEntraMailbox> getMailboxes() {return mailboxes;}
+	public void setMailboxes( List<JsonEntraMailbox> mailboxes) {this.mailboxes = mailboxes;}
 }

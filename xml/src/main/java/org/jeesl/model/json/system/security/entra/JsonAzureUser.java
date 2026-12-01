@@ -1,4 +1,4 @@
-package org.jeesl.model.json.system.security.azure;
+package org.jeesl.model.json.system.security.entra;
 
 import java.io.Serializable;
 import java.util.List;
