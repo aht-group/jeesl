@@ -1,7 +1,5 @@
 package org.jeesl.factory.json.system.security;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -23,7 +21,7 @@ import org.jeesl.interfaces.model.system.security.user.JeeslSecurityUser;
 import org.jeesl.interfaces.model.system.security.user.JeeslUser;
 import org.jeesl.interfaces.model.system.security.util.JeeslSecurityCategory;
 import org.jeesl.model.json.system.security.JsonSecurityPage;
-import org.jeesl.model.json.system.security.JsonSecurityPages;
+import org.jeesl.model.json.system.security.collection.JsonSecurityPageCollection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -53,22 +51,22 @@ public class JsonPagesFactory<L extends JeeslLang, D extends JeeslDescription,
 		jfPage = fbSecurity.jsonPage();
 	}
 	
-	public static JsonSecurityPages build() {return new JsonSecurityPages();}
+	public static JsonSecurityPageCollection build() {return new JsonSecurityPageCollection();}
 	
 	
 	
-	public JsonSecurityPages childrenOfRoot(JeeslSecurityFacade<C,R,V,U,A,CTX,M,USER> fSecurity, CTX context, int depth)
+	public JsonSecurityPageCollection childrenOfRoot(JeeslSecurityFacade<C,R,V,U,A,CTX,M,USER> fSecurity, CTX context, int depth)
 	{
-		JsonSecurityPages pages = build();
+		JsonSecurityPageCollection pages = build();
 		List<M> menus = fSecurity.allForParent(fbSecurity.getClassMenu(), JeeslSecurityMenu.Attributes.context, context);
 		Map<M,List<M>> children = efMenu.toMapChild(menus);
 		List<M> roots = efMenu.toListRoot(menus);
 		addChildren(pages, roots, children, 1, depth);
 		return pages;
 	}
-	public JsonSecurityPages childrenOf(JeeslSecurityFacade<C,R,V,U,A,CTX,M,USER> fSecurity, CTX context, String viewCode, int depth)
+	public JsonSecurityPageCollection childrenOf(JeeslSecurityFacade<C,R,V,U,A,CTX,M,USER> fSecurity, CTX context, String viewCode, int depth)
 	{
-		JsonSecurityPages pages = build();
+		JsonSecurityPageCollection pages = build();
 		List<M> menus = fSecurity.allForParent(fbSecurity.getClassMenu(), JeeslSecurityMenu.Attributes.context, context);
 		Map<M,List<M>> children = efMenu.toMapChild(menus);
 		for(M menu : menus)
@@ -82,7 +80,7 @@ public class JsonPagesFactory<L extends JeeslLang, D extends JeeslDescription,
 		return pages;
 	}
 
-	private void addChildren(JsonSecurityPages pages, List<M> menus, Map<M,List<M>> children, int level, int depth)
+	private void addChildren(JsonSecurityPageCollection pages, List<M> menus, Map<M,List<M>> children, int level, int depth)
 	{
 		if(depth<=0 || level>depth || menus==null) {return;}
 		for(M child : menus)

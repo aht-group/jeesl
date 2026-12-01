@@ -22,7 +22,7 @@ public class EjbMailTrackerFactory<T extends UtilsMailTracker<S,L,U,D>,S extends
         return new EjbMailTrackerFactory<T,S,L,U,D>(clTracker);
     }
     
-    public EjbMailTrackerFactory(final Class<T> clTracker)
+    private EjbMailTrackerFactory(final Class<T> clTracker)
     {
         this.clTracker = clTracker;
     } 

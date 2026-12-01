@@ -16,9 +16,9 @@ public class JsonEntraCollection implements Serializable
 	public JsonEntraCollection() {}
 	
 	@JsonProperty("users")
-	private List<JsonAzureUser> users;
-	public List<JsonAzureUser> getUsers() {return users;}
-	public void setUsers(List<JsonAzureUser> users) {this.users = users;}
+	private List<JsonEntraUser> users;
+	public List<JsonEntraUser> getUsers() {return users;}
+	public void setUsers(List<JsonEntraUser> users) {this.users = users;}
 	
 	@JsonProperty("sharepoints")
 	private List<JsonEntraSp> sharepoints;
