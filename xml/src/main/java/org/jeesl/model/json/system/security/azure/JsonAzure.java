@@ -3,6 +3,7 @@ package org.jeesl.model.json.system.security.azure;
 import java.io.Serializable;
 import java.util.List;
 
+import org.jeesl.model.json.system.security.entra.JsonEntraMailbox;
 import org.jeesl.model.json.system.security.entra.JsonEntraSp;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -31,4 +32,9 @@ public class JsonAzure implements Serializable
 	private JsonEntraSp sharepoint;
 	public JsonEntraSp getSharepoint() {return sharepoint;}
 	public void setSharepoint(JsonEntraSp sharepoint) {this.sharepoint = sharepoint;}
+	
+	@JsonProperty("mailboxes")
+	private JsonEntraMailbox mailboxes;
+	public JsonEntraMailbox getMailboxes() {return mailboxes;}
+	public void setMailboxes(JsonEntraMailbox mailboxes) {this.mailboxes = mailboxes;}
 }
