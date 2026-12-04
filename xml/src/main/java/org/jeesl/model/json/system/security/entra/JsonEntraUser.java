@@ -1,4 +1,4 @@
-package org.jeesl.model.json.system.security.azure;
+package org.jeesl.model.json.system.security.entra;
 
 import java.io.Serializable;
 import java.util.List;
@@ -9,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 
 @JsonRootName(value="user")
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class JsonAzureUser implements Serializable
+public class JsonEntraUser implements Serializable
 {
 	public static final long serialVersionUID=1;
 
-	public JsonAzureUser() {}
+	public JsonEntraUser() {}
 	
 	@JsonProperty("id")
 	private Long id;

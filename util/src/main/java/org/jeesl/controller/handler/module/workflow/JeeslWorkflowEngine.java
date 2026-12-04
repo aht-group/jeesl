@@ -262,7 +262,7 @@ public class JeeslWorkflowEngine <L extends JeeslLang, D extends JeeslDescriptio
 		
 		workflow = link.getWorkflow();
 		if(debugOnInfo) {logger.info("Select: Workflow and Link");}
-		reloadWorkflow(false);
+		this.reloadWorkflow(false);
 	}
 
 	public <W extends JeeslWithWorkflow<WF>> void loadWorkflows(List<W> ejbs)
@@ -337,7 +337,7 @@ public class JeeslWorkflowEngine <L extends JeeslLang, D extends JeeslDescriptio
 		if(EjbIdFactory.isSaved(entity))
 		{
 			List<WT> availableTransitions = fWorkflow.allForParent(fbWorkflow.getClassTransition(), workflow.getCurrentStage());
-			if(debugOnInfo) {logger.info("Checking "+availableTransitions.size()+" "+fbWorkflow.getClassTransition().getSimpleName());}
+			if(debugOnInfo) {logger.info("Checking {} Transitions for stage {}",availableTransitions.size(),workflow.getCurrentStage().getCode());}
 			mapVeto.clear();
 			for(WT t : availableTransitions)
 			{
