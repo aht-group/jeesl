@@ -48,8 +48,6 @@ public class InputGrid extends UIPanel
 	{
 		int i = counter.getAndIncrement();
 		final int remainder = i % columnCount;
-		logger.info("COUNTER: " + counter + " | i: " + i + " | REMAINDER: " + remainder + " | RESULT: " + ((remainder == 0) ? i : i - remainder));
-		
 		if (restart) { i = counter.get(); }
 		if (restart || endGroup) { counter.addAndGet((remainder == 0 ? columnCount : remainder) - 1); }
 		
