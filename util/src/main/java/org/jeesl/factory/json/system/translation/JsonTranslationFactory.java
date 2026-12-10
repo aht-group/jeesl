@@ -2,9 +2,13 @@ package org.jeesl.factory.json.system.translation;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
+import org.apache.commons.collections4.ListUtils;
 import org.jeesl.interfaces.model.io.label.entity.JeeslRevisionAttribute;
 import org.jeesl.interfaces.model.io.label.entity.JeeslRevisionEntity;
+import org.jeesl.interfaces.model.system.locale.JeeslLang;
 import org.jeesl.model.json.io.label.JsonTranslation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,10 +56,26 @@ public class JsonTranslationFactory <RE extends JeeslRevisionEntity<?,?,?,?,RA,?
 	public List<JsonTranslation> labels(RE entity)
 	{
 		List<JsonTranslation> list = new ArrayList<>();
-		for(RA attribute : entity.getAttributes())
+		if(Objects.isNull(entity)) {return list;}
+		for(RA attribute : ListUtils.emptyIfNull(entity.getAttributes()))
 		{
-			list.add(JsonTranslationFactory.build(attribute.getCode(),attribute.getName().get(localeCode).getLang()));
+			if(attribute==null || attribute.getCode()==null) {continue;}
+			JeeslLang lang = this.lang(attribute);
+			
+			if(lang==null || lang.getLang()==null || lang.getLang().trim().isEmpty())
+			{
+				logger.debug("No label text for {}.{} in locale {}",entity.getCode(),attribute.getCode(),localeCode);
+				continue;
+			}
+			list.add(JsonTranslationFactory.build(attribute.getCode(),lang.getLang().trim()));
 		}
 		return list;
+	}
+	
+	private JeeslLang lang(RA attribute)
+	{
+		Map<String,? extends JeeslLang> name = attribute.getName();
+		if(name==null) {return null;}
+		return name.get(localeCode);
 	}
 }

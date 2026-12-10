@@ -1,5 +1,16 @@
 # Change Log
 
+## 2026-12-09 – Security facade: effective menu entries over role and view
+
+- What: `fSecurityMenus` returns the menu entries whose view a role of a user of the query or a role of the query
+  reaches directly or through a usecase.
+- Result: One criteria query with `EXISTS` predicates keeps the filters, the ordering and the pagination; the
+  access and visibility flags of the view remain with the consumer.
+- Evidence: `EffectiveSecurityMenusIT` on an in-memory database – 10 tests, 0 failures; both ITs together –
+  21 tests, 0 failures.
+- Files: JeeslSecurityFacadeBean, JeeslSecurityUsecase, EffectiveSecurityMenusIT, persistence.xml,
+  FR-002-security-facade.
+
 ## 2026-11-23 – Security facade: effective actions over role, usecase and view
 
 - What: `fSecurityActions` selects the actions of the user roles and of the query roles and honours the action filter.

@@ -35,7 +35,7 @@ public interface JeeslSecurityView<L extends JeeslLang, D extends JeeslDescripti
 					JeeslSecurityWithCategory<C>,
 					JeeslSecurityWithActions<A>
 {
-	public enum Attributes {category,code,roles}
+	public enum Attributes {category,code,accessPublic,roles}
 	public static final String extractId = "securityViews";
 	public enum Code{sSecPageErrorExpired,sSecPageLoginRequired}
 

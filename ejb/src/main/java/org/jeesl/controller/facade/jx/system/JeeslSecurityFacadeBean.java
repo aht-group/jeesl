@@ -366,7 +366,7 @@ public class JeeslSecurityFacadeBean<C extends JeeslSecurityCategory<?,?>,
 		List<Predicate> predicates = new ArrayList<Predicate>();
 		if(ObjectUtils.isNotEmpty(query.getUsers()) || ObjectUtils.isNotEmpty(query.getSecurityRole()))
 		{
-			predicates.add(this.pEffective(cB,cQ,query,root));
+			predicates.add(this.pEffectiveAction(cB,cQ,query,root));
 		}
 		
 		predicates.addAll(Arrays.asList(pAction(cB,query,root,jActionView)));
@@ -386,7 +386,7 @@ public class JeeslSecurityFacadeBean<C extends JeeslSecurityCategory<?,?>,
 	 * An action is effective with at least one of three assignment paths: the action itself, a usecase of the
 	 * action or the view of the action is assigned to a role of a user of the query or to a role of the query.
 	 */
-	private Predicate pEffective(CriteriaBuilder cB, CriteriaQuery<A> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<A> root)
+	private Predicate pEffectiveAction(CriteriaBuilder cB, CriteriaQuery<A> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<A> root)
 	{
 		List<Predicate> predicates = new ArrayList<Predicate>();
 		if(ObjectUtils.isNotEmpty(query.getUsers()))
@@ -532,13 +532,83 @@ public class JeeslSecurityFacadeBean<C extends JeeslSecurityCategory<?,?>,
 		Root<M> root = cQ.from(fbSecurity.getClassMenu());
 		if(query.getRootFetches()!=null) {for(String fetch : query.getRootFetches()) {root.fetch(fetch, JoinType.LEFT);}}
 		
+		List<Predicate> predicates = new ArrayList<Predicate>();
+		if(ObjectUtils.isNotEmpty(query.getUsers()) || ObjectUtils.isNotEmpty(query.getSecurityRole()))
+		{
+			predicates.add(this.pEffectiveMenu(cB,cQ,query,root));
+		}
+		predicates.addAll(Arrays.asList(this.pMenu(cB,query,root)));
+
 		cQ.select(root);
-		cQ.where(cB.and(this.pMenu(cB,query,root)));
+		cQ.where(cB.and(predicates.toArray(new Predicate[predicates.size()])));
 		this.sortMenuBy(cB,cQ,query,root);
 		
 		TypedQuery<M> tQ = em.createQuery(cQ);
 		super.pagination(tQ, query);
 		return tQ.getResultList();
+	}
+	/**
+	 * A menu entry is effective with at least one of two assignment paths: the view of the menu is assigned to a
+	 * role of a user of the query or to a role of the query, or a usecase of such a role is assigned to the view.
+	 */
+	private Predicate pEffectiveMenu(CriteriaBuilder cB, CriteriaQuery<M> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<M> root)
+	{
+		List<Predicate> predicates = new ArrayList<Predicate>();
+		if(ObjectUtils.isNotEmpty(query.getUsers()))
+		{
+			predicates.add(this.pMenuOfUserRole(cB,cQ,query,root));
+			predicates.add(this.pMenuOfUsecaseOfUserRole(cB,cQ,query,root));
+		}
+		if(ObjectUtils.isNotEmpty(query.getSecurityRole()))
+		{
+			predicates.add(this.pMenuOfRole(cB,cQ,query,root));
+			predicates.add(this.pMenuOfUsecaseOfRole(cB,cQ,query,root));
+		}
+		return cB.or(predicates.toArray(new Predicate[predicates.size()]));
+	}
+	private Predicate pMenuOfUserRole(CriteriaBuilder cB, CriteriaQuery<M> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<M> root)
+	{
+		Subquery<R> sub = cQ.subquery(fbSecurity.getClassRole());
+		Root<USER> user = sub.from(fbSecurity.getClassUserProject());
+		ListJoin<USER,R> roles = user.joinList(JeeslUser.Attributes.roles.toString());
+		ListJoin<R,V> views = roles.joinList(JeeslSecurityRole.Attributes.views.toString());
+
+		sub.select(roles);
+		sub.where(cB.and(cB.equal(views, root.get(JeeslSecurityMenu.Attributes.view.toString())), user.in(query.getUsers())));
+		return cB.exists(sub);
+	}
+	private Predicate pMenuOfUsecaseOfUserRole(CriteriaBuilder cB, CriteriaQuery<M> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<M> root)
+	{
+		Subquery<R> sub = cQ.subquery(fbSecurity.getClassRole());
+		Root<USER> user = sub.from(fbSecurity.getClassUserProject());
+		ListJoin<USER,R> roles = user.joinList(JeeslUser.Attributes.roles.toString());
+		ListJoin<R,U> usecases = roles.joinList(JeeslSecurityRole.Attributes.usecases.toString());
+		ListJoin<U,V> views = usecases.joinList(JeeslSecurityUsecase.Attributes.views.toString());
+
+		sub.select(roles);
+		sub.where(cB.and(cB.equal(views, root.get(JeeslSecurityMenu.Attributes.view.toString())), user.in(query.getUsers())));
+		return cB.exists(sub);
+	}
+	private Predicate pMenuOfRole(CriteriaBuilder cB, CriteriaQuery<M> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<M> root)
+	{
+		Subquery<R> sub = cQ.subquery(fbSecurity.getClassRole());
+		Root<R> role = sub.from(fbSecurity.getClassRole());
+		ListJoin<R,V> views = role.joinList(JeeslSecurityRole.Attributes.views.toString());
+
+		sub.select(role);
+		sub.where(cB.and(cB.equal(views, root.get(JeeslSecurityMenu.Attributes.view.toString())), role.in(query.getSecurityRole())));
+		return cB.exists(sub);
+	}
+	private Predicate pMenuOfUsecaseOfRole(CriteriaBuilder cB, CriteriaQuery<M> cQ, JeeslSecurityQuery<C,R,V,U,A,CTX,USER> query, Root<M> root)
+	{
+		Subquery<R> sub = cQ.subquery(fbSecurity.getClassRole());
+		Root<R> role = sub.from(fbSecurity.getClassRole());
+		ListJoin<R,U> usecases = role.joinList(JeeslSecurityRole.Attributes.usecases.toString());
+		ListJoin<U,V> views = usecases.joinList(JeeslSecurityUsecase.Attributes.views.toString());
+
+		sub.select(role);
+		sub.where(cB.and(cB.equal(views, root.get(JeeslSecurityMenu.Attributes.view.toString())), role.in(query.getSecurityRole())));
+		return cB.exists(sub);
 	}
 	
 	@Override public List<USER> fUsers(R role)
@@ -991,6 +1061,7 @@ public class JeeslSecurityFacadeBean<C extends JeeslSecurityCategory<?,?>,
 		
 		Path<M> pParent = null;
 		Path<M> pParentView = null;
+		Path<V> pView = null;
 		
 		if(ObjectUtils.isNotEmpty(query.getSecurityContext()))
 		{
@@ -1007,6 +1078,18 @@ public class JeeslSecurityFacadeBean<C extends JeeslSecurityCategory<?,?>,
 			}
 			
 			else {logger.warn(cq.nyi(fbSecurity.getClassMenu()));}
+		}
+		for(JeeslCqBoolean cq : ListUtils.emptyIfNull(query.getCqBooleans()))
+		{
+			Expression<Boolean> wBool = null;
+			if(cq.getPath().equals(CqLong.path(JeeslSecurityMenu.Attributes.view,JeeslSecurityView.Attributes.accessPublic)))
+			{
+				if(Objects.isNull(pView)) {pView = root.get(JeeslSecurityMenu.Attributes.view.toString());}
+				wBool = pView.get(JeeslSecurityView.Attributes.accessPublic.toString());
+			}
+			
+			if(Objects.isNull(wBool)) {logger.error(cq.nyi(fbSecurity.getClassMenu()));}
+			else {BooleanPredicateBuilder.add(cB,predicates,cq,wBool);}
 		}
 		for(JeeslCqLiteral cq : ListUtils.emptyIfNull(query.getCqLiterals()))
 		{

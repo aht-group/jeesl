@@ -13,6 +13,8 @@
 		<class>org.jeesl.model.ejb.system.security.access.SecurityUsecase</class>
 		<class>org.jeesl.model.ejb.system.security.page.SecurityAction</class>
 		<class>org.jeesl.model.ejb.system.security.access.SecurityRole</class>
+		<class>org.jeesl.model.ejb.system.security.context.SecurityContext</class>
+		<class>org.jeesl.model.ejb.system.security.context.SecurityMenu</class>
 		<class>org.jeesl.model.ejb.system.security.user.SecurityTestUser</class>
 		<exclude-unlisted-classes>true</exclude-unlisted-classes>
 		<properties>
