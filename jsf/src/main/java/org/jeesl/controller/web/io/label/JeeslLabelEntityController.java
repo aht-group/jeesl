@@ -391,6 +391,7 @@ public class JeeslLabelEntityController <L extends JeeslLang, D extends JeeslDes
 		entity = fRevision.find(fbRevision.getClassEntity(), entity);
 		entity = efLang.persistMissingLangs(fRevision,lp,entity);
 		entity = efDescription.persistMissingLangs(fRevision,lp.getLocales(),entity);
+		
 		this.reloadEntity();
 		attribute=null;
 		mapping=null;
