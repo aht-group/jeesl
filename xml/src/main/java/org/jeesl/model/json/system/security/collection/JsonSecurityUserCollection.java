@@ -23,7 +23,7 @@ public class JsonSecurityUserCollection implements Serializable
 	public List<JsonSecurityUser> getUsers() {return users;}
 	public void setUsers(List<JsonSecurityUser> users) {this.users = users;}
 	
-	@JsonProperty("users")
+	@JsonProperty("pagination")
 	private JsonPagination pagination;
 	public JsonPagination getPagination() {return pagination;}
 	public void setPagination(JsonPagination pagination) {this.pagination = pagination;}
