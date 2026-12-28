@@ -42,6 +42,7 @@
 	--datatable-cell-padding-vertical: #{$half-spacing};
 	--datatable-cell-padding-horizontal: #{$regular-spacing};
 	--datatable-cell-padding: var(--datatable-cell-padding-vertical) var(--datatable-cell-padding-horizontal);
+	--datatable-line-height: 1.25rem;
 	
 	// TABVIEW
 	--tabview-header-top-padding: var(--slim-spacing);

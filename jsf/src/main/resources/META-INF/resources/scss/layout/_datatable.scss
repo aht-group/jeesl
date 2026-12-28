@@ -22,6 +22,23 @@
 	
 	table {
 		@include inner-table();
+		
+		line-height: var(--datatable-line-height);
+
+		thead, tbody {
+			> tr {
+				> td, > th {
+					&.jeesl-min-width-column {
+						white-space: nowrap;
+						width: 0px;
+					}
+		
+					&.jeesl-no-padding {
+						padding: 1px var(--slim-spacing);
+					}
+				}
+			}
+		}
 	}
 }
 

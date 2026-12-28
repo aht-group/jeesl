@@ -7,3 +7,7 @@
 @use 'icon';
 @use 'tooltip';
 @use 'select';
+
+.ui-widget.ui-state-default.jeesl-no-padding {
+	padding: 0;
+}

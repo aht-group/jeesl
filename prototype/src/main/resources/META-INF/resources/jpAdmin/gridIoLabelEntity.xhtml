@@ -73,16 +73,17 @@
 						</p:selectOneMenu>
 						
 					</j:inputGrid>
-					<p:panelGrid columns="3" columnClasses="jeeslGrid30,jeeslGrid40,jeeslGrid30">
+					<h:panelGroup styleClass="jeesl-checkbox-grid jeesl-rows-3">
 						<p:selectBooleanCheckbox value="#{cc.attrs.bean.entity.visible}"/>
-						<p:selectBooleanCheckbox value="#{cc.attrs.bean.entity.timeseries}"/>
-						<p:selectBooleanCheckbox value="#{cc.attrs.bean.entity.documentation}"/>
-						
 						<jtp:label entity="IoLabelEntity" code="visible"/>
+						
+						<p:selectBooleanCheckbox value="#{cc.attrs.bean.entity.timeseries}"/>
 						<jtp:label entity="IoLabelEntity" code="timeseries"/>
+						
+						<p:selectBooleanCheckbox value="#{cc.attrs.bean.entity.documentation}"/>
 						<jtp:label entity="IoLabelEntity" code="documentation"/>
-					</p:panelGrid>
-					<j:inputGrid >
+					</h:panelGroup>
+					<j:inputGrid>
 						<jtp:label entity="IoLabelEntity" code="code"/>
 						<p:inputText autocomplete="off" value="#{cc.attrs.bean.entity.code}"/>
 					</j:inputGrid>

@@ -245,7 +245,7 @@ body {
 				> td, .ui-panelgrid-cell {
 					background: transparent;
 					border-color: var(--datatable-content-border-color);
-					padding: $half-spacing $regular-spacing;
+//					padding: $half-spacing $regular-spacing;
 					transition: border-color $transition-duration linear;
 				}
 			}

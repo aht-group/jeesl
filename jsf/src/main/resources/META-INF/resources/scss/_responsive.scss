@@ -2888,8 +2888,10 @@ body, .ui-widget {
 				
 				+ .jeesl-search-overlay-container {
 					margin: 0 $half-spacing 0;
-					position: absolute;
+					max-height: var(--statusbar-search-overlay-max-height);
 					min-width: calc(100% - (2 * #{$half-spacing}));
+					overflow-y: auto;
+					position: absolute;
 					
 					@media (max-width: 768px) {
 						margin: 0;
@@ -3783,10 +3785,6 @@ body, .ui-widget {
 			&:first-child {
 				border-left: none;
 			}
-		
-			&.jeesl-column-min-width {
-				white-space: nowrap;
-			}
 			
 			&.jeesl-datatable-header-vertical {
 				text-align: center;
@@ -3888,11 +3886,6 @@ body, .ui-widget {
 				border-left-width: 0;
 				border-right-width: $border-width;
 			}
-			
-			&.jeesl-min-width-column {
-				white-space: nowrap;
-				width: 0px;
-			}
 		}
 		
 		tbody tr:last-child {
@@ -3934,10 +3927,6 @@ body, .ui-widget {
 			}
 			
 			td {
-				&.jeesl-column-min-width {
-					width: 0;
-				}
-				
 				&.jeesl-cell-select {
 					padding: 0;
 					

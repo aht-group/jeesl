@@ -145,6 +145,7 @@
 					grid-row: 1;
 					justify-content: space-between;
 					padding-left: var(--input-label-indent);
+					padding-right: var(--form-column-spacing);
 					
 					&:last-child {
 						grid-row: 1 / span 2;

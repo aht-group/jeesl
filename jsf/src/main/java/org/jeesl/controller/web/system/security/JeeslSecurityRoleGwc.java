@@ -258,6 +258,7 @@ public class JeeslSecurityRoleGwc  <L extends JeeslLang, D extends JeeslDescript
 	{
 		logger.info(AbstractLogMessage.deleteEntity(role));
 		fSecurity.rm(role);
+		bMessage.growlDeleted(role);
 		role=null;
 		reloadRoles();
 //		roleUpdatePerformed();
@@ -271,6 +272,7 @@ public class JeeslSecurityRoleGwc  <L extends JeeslLang, D extends JeeslDescript
 			role.setCategory(fSecurity.find(fbSecurity.getClassCategory(), role.getCategory()));
 			role = fSecurity.save(role);
 			this.selectRole();
+			bMessage.growlSaved(role);
 			this.reloadRoles();
 //			roleUpdatePerformed();
 		}
